@@ -1,6 +1,8 @@
 ---
 import { execSync } from "node:child_process";
 import { ROLE_WIDTH as ROLE, STATUS_WIDTH as STATUS, statuses, updatedFallback } from "../../data/now";
+import { leadership, work } from "../../data/experience";
+import { projectId, projects } from "../../data/projects";
 
 // The date the status file last changed, so the board can't silently go stale.
 let updated = updatedFallback;
@@ -27,6 +29,18 @@ const tooLong = statuses.flatMap(({ role, status }) => [
 ]);
 if (tooLong.length) {
 	throw new Error(`src/data/now.ts: ${tooLong.join("; ")}.`);
+}
+
+// A link down the page to a renamed project or role would quietly go nowhere.
+const anchors = new Set([
+	...projects.map(projectId),
+	...[...work, ...leadership].flatMap(role => (role.id ? [role.id] : [])),
+]);
+const broken = statuses.filter(item => item.work && !anchors.has(item.work.id));
+if (broken.length) {
+	throw new Error(
+		`src/data/now.ts: no project or role with the id ${broken.map(item => `"${item.work!.id}"`).join(", ")}.`,
+	);
 }
 
 // Flap letters live in data-ch and the script writes them in, so tools that read
@@ -81,7 +95,16 @@ const flaps = (text: string, width: number) =>
 									<span class="flap" data-ch={ch} />
 								))}
 							</span>
-							<span class="detail">{item.detail}</span>
+							<span class="detail">
+								{item.detail}
+								{item.work && (
+									<a class="more" href={`#${item.work.id}`}>
+										{item.work.label}
+										<span class="sr-only">: {item.where}</span>
+										<span aria-hidden="true"> ↓</span>
+									</a>
+								)}
+							</span>
 						</li>
 					))
 				}
@@ -315,6 +338,18 @@ const flaps = (text: string, width: number) =>
 		grid-column: 1 / -1;
 		font-size: 0.88rem;
 		color: var(--detail-text);
+	}
+
+	/* A link down to the matching work, after the sentence it expands on. */
+	.more {
+		margin-left: 0.4em;
+		color: var(--flap-text);
+		white-space: nowrap;
+		text-decoration-color: var(--underline);
+	}
+
+	.more:hover {
+		text-decoration-color: currentColor;
 	}
 
 	.updated {

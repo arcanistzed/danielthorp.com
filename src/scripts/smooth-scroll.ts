@@ -43,7 +43,50 @@ function glide(to: number, done: () => void) {
 	frame = requestAnimationFrame(step);
 }
 
+/**
+ * Make a link target visible before gliding to it: clear a filter that hides
+ * it, and open it if it is a closed disclosure (a project card or a role).
+ */
+export function reveal(target: Element) {
+	// The section's own script clears its filter quietly (see "show-all").
+	if (target.closest("[hidden]")) target.closest("section")?.dispatchEvent(new Event("show-all"));
+	const details = target.matches("details") ? target : target.querySelector(":scope > details");
+	if (details instanceof HTMLDetailsElement) details.open = true;
+}
+
+/** Glide to an element on the page, revealing it first; used by in-page links and scripts. */
+export function glideTo(target: HTMLElement, push = true) {
+	reveal(target);
+	const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+	const top = target.getBoundingClientRect().top + window.scrollY - margin;
+	const max = document.documentElement.scrollHeight - window.innerHeight;
+	if (push) history.pushState(null, "", `#${target.id}`);
+	glide(Math.max(0, Math.min(top, max)), () => {
+		// Move focus with the view so keyboard users continue from here.
+		const focusable = target.querySelector<HTMLElement>(":scope > details > summary") ?? target;
+		if (focusable === target && !target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+		focusable.focus({ preventScroll: true });
+	});
+}
+
 export function installSmoothScroll() {
+	// A link from elsewhere straight to one project or role opens it.
+	if (location.hash.length > 1) {
+		let id = location.hash.slice(1);
+		try {
+			id = decodeURIComponent(id);
+		} catch {} // A malformed escape: look the hash up as it is.
+		const target = document.getElementById(id);
+		if (target?.querySelector(":scope > details")) {
+			reveal(target);
+			// The browser has already jumped, but opening the card and late
+			// fonts and images move it; land on it again once the page is laid out.
+			const land = () => target.scrollIntoView({ block: "start" });
+			if (document.readyState === "complete") land();
+			else window.addEventListener("load", land, { once: true });
+		}
+	}
+
 	for (const type of ["wheel", "touchstart", "keydown"]) {
 		window.addEventListener(type, () => frame && stop(), { passive: true });
 	}
@@ -51,23 +94,19 @@ export function installSmoothScroll() {
 	document.addEventListener("click", event => {
 		if (event.defaultPrevented || event.button !== 0) return;
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-		const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+		if (!(event.target instanceof Element)) return;
+		const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
 		if (!link) return;
 		const id = link.getAttribute("href")!.slice(1);
 		const target = id ? document.getElementById(id) : null;
 		if (id && !target) return;
 		event.preventDefault();
 
-		const margin = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0;
-		const top = target ? target.getBoundingClientRect().top + window.scrollY - margin : 0;
-		const max = document.documentElement.scrollHeight - window.innerHeight;
-		history.pushState(null, "", id ? `#${id}` : location.pathname);
-
-		glide(Math.max(0, Math.min(top, max)), () => {
-			if (!target) return;
-			// Move focus with the view so keyboard users continue from here.
-			if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-			target.focus({ preventScroll: true });
-		});
+		if (target) {
+			glideTo(target);
+			return;
+		}
+		history.pushState(null, "", location.pathname);
+		glide(0, () => {});
 	});
 }

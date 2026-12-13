@@ -14,14 +14,26 @@ export interface Status {
 	status: string;
 	/** One plain sentence with more detail. */
 	detail: string;
+	/** A link to the matching project card or role further down the page. */
+	work?: { id: string; label: string };
 }
 
-export const updatedFallback = "October 2026";
+export const updatedFallback = "December 2026";
 
 export const statuses: Status[] = [
 	{
+		role: "Founder and CEO",
+		where: "Incanta",
+		work: { id: "project-incanta", label: "See the company" },
+		href: "https://incanta.ca/",
+		status: "Founding",
+		detail:
+			"Leading Incanta, the Canadian defence technology company I founded in Ottawa, through its first demonstrator: Aerlattice, for planning, deconflicting, and monitoring uncrewed aircraft in shared airspace.",
+	},
+	{
 		role: "Final-year student",
 		where: "uOttawa Software Engineering",
+		work: { id: "project-screencaddie", label: "See my capstone" },
 		status: "Studying",
 		detail:
 			"Completing my BASc in Software Engineering at the University of Ottawa, with coursework, research, and my capstone project as my main priorities.",
@@ -37,6 +49,7 @@ export const statuses: Status[] = [
 	{
 		role: "Board director",
 		where: "OpenMedia",
+		work: { id: "role-openmedia", label: "See the role" },
 		href: "https://openmedia.org/",
 		status: "Serving",
 		detail:
@@ -45,6 +58,7 @@ export const statuses: Status[] = [
 	{
 		role: "COP explorer",
 		where: "ClimaTalk",
+		work: { id: "role-climatalk", label: "See the role" },
 		href: "https://climatalk.org/",
 		status: "Building",
 		detail:
@@ -53,6 +67,7 @@ export const statuses: Status[] = [
 	{
 		role: "Co-president",
 		where: "Capital Technology Network",
+		work: { id: "role-capital-technology-network", label: "See the role" },
 		href: "https://hackthehill.com/",
 		status: "Running",
 		detail: "The nonprofit behind Hack the Hill.",
@@ -60,6 +75,7 @@ export const statuses: Status[] = [
 	{
 		role: "President",
 		where: "uOttawa Digital Policy Association",
+		work: { id: "role-uodpa", label: "See the role" },
 		href: "https://uodpa-apnuo.org/",
 		status: "Leading",
 		detail: "A student association for digital policy, which I co-founded.",

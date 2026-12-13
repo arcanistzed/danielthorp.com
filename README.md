@@ -31,6 +31,8 @@ run `npm run images` and commit the results.
   `src/components/home/Writing.astro`. Update that list when you publish.
 - Experience and projects take an optional `highlight`: one short result shown
   on the closed entry. Current ("to present") roles are listed first, under Now.
+- A status row's `work` links down to the matching project card (`project-` and
+  the name) or role (its `id`). Links to those anchors from elsewhere open them.
 - `/llms.txt` is a plain-text summary built from the same data files.
 
 ## Rebuilds
