@@ -33,6 +33,7 @@ run `npm run images` and commit the results.
   on the closed entry. Current ("to present") roles are listed first, under Now.
 - A status row's `work` links down to the matching project card (`project-` and
   the name) or role (its `id`). Links to those anchors from elsewhere open them.
+- `/daniel-thorp.vcf` is a contact card built from `src/pages/daniel-thorp.vcf.ts`.
 - `/llms.txt` is a plain-text summary built from the same data files.
 
 ## Rebuilds

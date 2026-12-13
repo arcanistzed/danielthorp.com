@@ -10,3 +10,8 @@
 # Hashed build output never changes at the same address.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The contact card downloads to the address book instead of showing as text.
+/daniel-thorp.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="daniel-thorp.vcf"

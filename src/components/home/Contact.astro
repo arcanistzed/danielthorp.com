@@ -19,13 +19,23 @@ import profile from "../../assets/profile.png";
 			technology, and public policy. Reach out if you’d like to discuss an
 			idea, collaborate, or just say hello.
 		</p>
-		<a class="email-button" href="mailto:daniel@danielthorp.com">
-			<svg viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-				<path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-			</svg>
-			Email me
-		</a>
+		<div class="actions">
+			<a class="email-button" href="mailto:daniel@danielthorp.com">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+					<path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+				</svg>
+				Email me
+			</a>
+			<a class="email-button quiet" href="/daniel-thorp.vcf" download>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+					<circle cx="9" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+					<path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+				</svg>
+				Save contact
+			</a>
+		</div>
 		<p class="address">daniel@danielthorp.com</p>
 	</div>
 </section>
@@ -51,6 +61,13 @@ import profile from "../../assets/profile.png";
 		margin: 0 auto var(--space-5);
 		line-height: 1.6;
 		text-wrap: balance;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-3);
 	}
 
 	/* The same frosted pill as the hero's sound prompt. */
@@ -87,6 +104,14 @@ import profile from "../../assets/profile.png";
 		color: var(--color-text);
 		border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
 		background: color-mix(in srgb, var(--color-text) 9%, transparent);
+	}
+
+	/* Saving the card is the second choice: an outline without the frost. */
+	.email-button.quiet {
+		font-weight: 500;
+		background: transparent;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
 	}
 
 	.email-button:active {
