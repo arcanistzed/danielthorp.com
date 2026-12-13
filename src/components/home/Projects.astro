@@ -22,6 +22,34 @@ import { categories, projectId, projects } from "../../data/projects";
 			}
 		</div>
 
+		<!-- Optional command line; hidden until script runs so no-JS visitors see only the filters and cards. -->
+		<div class="terminal" hidden>
+			<form class="terminal-form" novalidate>
+				<label class="terminal-prompt" for="projects-cli">
+					<span class="sr-only">Project terminal command (type help for commands)</span>
+					<span aria-hidden="true">~/projects $</span>
+				</label>
+				<input
+					id="projects-cli"
+					class="terminal-input"
+					type="text"
+					placeholder="type help"
+					autocomplete="off"
+					autocapitalize="off"
+					autocorrect="off"
+					spellcheck="false"
+					enterkeyhint="go"
+				/>
+			</form>
+			<div
+				class="terminal-log"
+				role="log"
+				aria-live="polite"
+				aria-relevant="additions"
+				aria-label="Terminal output"
+			></div>
+		</div>
+
 		<ul class="cards" role="list">
 			{
 				projects.map(project => (
@@ -70,6 +98,7 @@ import { categories, projectId, projects } from "../../data/projects";
 
 <script>
 	import { beep } from "../../scripts/sound";
+	import { installTerminal } from "../../scripts/terminal";
 
 	const section = document.getElementById("projects")!;
 	const filters = [...section.querySelectorAll<HTMLButtonElement>(".filters button")];
@@ -84,6 +113,9 @@ import { categories, projectId, projects } from "../../data/projects";
 		if (!silent) beep(true);
 	}
 
+	const activeFilter = () =>
+		filters.find(button => button.getAttribute("aria-pressed") === "true")?.dataset.filter ?? "all";
+
 	for (const button of filters) {
 		button.addEventListener("click", () => applyFilter(button.dataset.filter ?? "all"));
 	}
@@ -94,6 +126,8 @@ import { categories, projectId, projects } from "../../data/projects";
 	for (const details of section.querySelectorAll<HTMLDetailsElement>(".card details")) {
 		details.addEventListener("toggle", () => beep(details.open));
 	}
+
+	installTerminal(section, { applyFilter, activeFilter });
 </script>
 
 <style>
@@ -102,12 +136,14 @@ import { categories, projectId, projects } from "../../data/projects";
 	.projects {
 		--term: #7ee787;
 		--term-dim: color-mix(in srgb, var(--term) 45%, transparent);
+		--term-err: #ff8c82;
 		font-family: var(--font-mono);
 	}
 
 	:global(:root[data-theme="light"]) .projects {
 		/* Dark enough for the selected filter's pale text to keep AA contrast. */
 		--term: #1a7634;
+		--term-err: #a61b1b;
 	}
 
 	.projects h2 {
@@ -175,6 +211,143 @@ import { categories, projectId, projects } from "../../data/projects";
 		background: var(--term);
 		border-color: var(--term);
 		color: var(--bg-projects);
+	}
+
+	/* Optional shell prompt below the filters; hidden until JS unhides it. */
+	.terminal {
+		margin-bottom: var(--space-5);
+		border: 1px solid var(--term-dim);
+		border-left: 2px solid var(--term);
+		border-radius: 2px;
+		background: color-mix(in srgb, var(--term) 4%, transparent);
+		transition:
+			border-color var(--dur-2),
+			background-color var(--dur-2);
+	}
+
+	.terminal[hidden] {
+		display: none;
+	}
+
+	.terminal:focus-within {
+		border-color: var(--term);
+		background: color-mix(in srgb, var(--term) 6%, transparent);
+	}
+
+	.terminal:has(.terminal-input:focus-visible) {
+		outline: 2px solid var(--term);
+		outline-offset: 2px;
+	}
+
+	.terminal-form {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6ch;
+		margin: 0;
+		padding: 0.55rem 0.8rem;
+	}
+
+	.terminal-prompt {
+		color: var(--term);
+		font-size: 0.9rem;
+		white-space: nowrap;
+		flex-shrink: 0;
+		user-select: none;
+		cursor: text;
+	}
+
+	.terminal-input {
+		flex: 1;
+		min-width: 0;
+		padding: 0;
+		margin: 0;
+		border: 0;
+		background: transparent;
+		font: inherit;
+		/* 1rem (16px) stops iOS Safari from zooming when the input is focused. */
+		font-size: 1rem;
+		line-height: 1.5;
+		color: var(--color-text);
+		caret-color: var(--term);
+	}
+
+	.terminal-input::placeholder {
+		color: var(--color-muted);
+		opacity: 1;
+	}
+
+	.terminal-input:focus {
+		outline: none;
+	}
+
+	/* Kept in the tree when empty so screen readers announce the first command. */
+	.terminal-log {
+		max-height: 16rem;
+		overflow-y: auto;
+		padding: 0.55rem 0.8rem 0.65rem;
+		border-top: 1px dashed var(--term-dim);
+		font-size: 0.85rem;
+		line-height: 1.55;
+		color: var(--color-text);
+		overflow-wrap: anywhere;
+	}
+
+	.terminal-log:empty {
+		max-height: 0;
+		padding: 0;
+		border-top: 0;
+		overflow: hidden;
+	}
+
+	.terminal-log :global(.term-line) {
+		margin: 0;
+	}
+
+	.terminal-log :global(.term-echo) {
+		margin-top: 0.45rem;
+	}
+
+	.terminal-log :global(.term-echo:first-child) {
+		margin-top: 0;
+	}
+
+	.terminal-log :global(.term-prompt),
+	.terminal-log :global(.term-accent) {
+		color: var(--term);
+	}
+
+	.terminal-log :global(.term-muted) {
+		color: var(--color-muted);
+	}
+
+	.terminal-log :global(.term-error) {
+		color: var(--term-err);
+	}
+
+	.terminal-log :global(a) {
+		color: var(--term);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	@media (max-width: 480px) {
+		.terminal-form {
+			padding: 0.5rem 0.65rem;
+		}
+
+		.terminal-prompt {
+			font-size: 0.85rem;
+		}
+
+		.terminal-log {
+			padding: 0.5rem 0.65rem 0.6rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.terminal {
+			transition: none;
+		}
 	}
 
 	.cards {
