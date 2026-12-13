@@ -38,7 +38,15 @@ const person = {
 		caption: "Daniel Thorp",
 	},
 	description: defaultDescription,
-	jobTitle: "Software Engineering Student",
+	jobTitle: "Founder and CEO",
+	worksFor: {
+		"@type": "Organization",
+		name: "Incanta Technologies Inc.",
+		alternateName: "Incanta",
+		url: "https://incanta.ca/",
+		foundingDate: "2026-10-14",
+		foundingLocation: "Ottawa, Ontario, Canada",
+	},
 	knowsLanguage: ["en", "fr"],
 	nationality: { "@type": "Country", name: "Canada" },
 	homeLocation: {
@@ -54,6 +62,7 @@ const person = {
 	// Topics the page itself backs up: roles, projects, and writing.
 	knowsAbout: [
 		"Software engineering",
+		"Defence technology",
 		"Full-stack web development",
 		"DevOps and deployment automation",
 		"Open-source software",

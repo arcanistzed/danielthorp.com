@@ -1,5 +1,5 @@
-// Experience shown in the "Experience" section. Work is newest first; the
-// leadership list puts current roles first, then the rest roughly by date.
+// Experience shown in the "Experience" section. The section shows current
+// roles first, under "Now", then the rest by the year they started.
 // Taken from the CV; bullets are lightly trimmed for the web.
 
 // Volunteer roles are grouped by what they were about, for the filters;
@@ -15,11 +15,26 @@ export const areas: [Area, string][] = [
 export interface Role {
 	title: string;
 	org: string;
+	/** "Mon YYYY to Mon YYYY", or "... to present" for a current role. */
 	dates: string;
+	/** One short result shown on the closed entry, so a skim picks it up. */
+	highlight?: string;
+	/** An anchor, such as "role-openmedia", for roles the status board links to. */
+	id?: string;
 	points: string[];
 }
 
 export const work: Role[] = [
+	{
+		title: "Founder and CEO",
+		org: "Incanta Technologies Inc.",
+		dates: "Oct 2026 to present",
+		id: "role-incanta",
+		points: [
+			"Founded and incorporated Incanta, a Canadian defence technology company based in Ottawa, in October 2026.",
+			"Leading its first demonstrator, Aerlattice, for planning, deconflicting, and monitoring uncrewed aircraft in shared airspace.",
+		],
+	},
 	{
 		title: "Power Platform Governance Analyst",
 		org: "Canadian Forces Morale and Welfare Services",
@@ -44,6 +59,7 @@ export const work: Role[] = [
 		title: "DevOps Automation Developer",
 		org: "Vretta",
 		dates: "May 2025 to Aug 2025",
+		highlight: "Staging setup cut from hours to 8 to 25 minutes",
 		points: [
 			"Designed and delivered a self-service deployment platform that reduced staging environment provisioning from several hours of manual work to 8 to 25 minutes of automated setup.",
 			"Built a one-click Angular and Feathers interface backed by a TypeScript/Express orchestration service using SQLite, deployment queues, status monitoring, cancellation, and secure polling.",
@@ -75,6 +91,7 @@ export const work: Role[] = [
 		title: "DevOps and Data Developer",
 		org: "BlackBerry QNX",
 		dates: "May 2023 to Aug 2023",
+		highlight: "SQL ETL pipeline over 50,000+ records",
 		points: [
 			"Built interactive internal dashboards from customer usage and licensing data to support decisions.",
 			"Built a sortable, paginated, searchable PHP table of customer licence data for compliance analysis.",
@@ -98,6 +115,7 @@ export const work: Role[] = [
 		title: "Open-Source Module Developer",
 		org: "Self-employed",
 		dates: "Apr 2021 to Jan 2023",
+		highlight: "22,000+ downloads across 12+ open-source modules",
 		points: [
 			"Built more than 12 open-source modules for the Foundry Virtual Tabletop platform, with more than 22,000 downloads combined.",
 			"Funded the work through freelance commissions and Patreon sponsorships.",
@@ -111,6 +129,8 @@ export const leadership: (Role & { area: Area })[] = [
 		title: "Co-President (previously Board Chair, President, VP, and Director)",
 		org: "Capital Technology Network (Hack the Hill)",
 		dates: "Nov 2022 to present",
+		highlight: "Hack the Hill II: 826 participants, $95,000+ raised",
+		id: "role-capital-technology-network",
 		area: "community",
 		points: [
 			"Co-led Hack the Hill III, bringing together more than 350 attendees and generating nearly 100 project submissions, including a civic technology collaboration.",
@@ -126,6 +146,7 @@ export const leadership: (Role & { area: Area })[] = [
 		title: "Web Designer",
 		org: "ClimaTalk",
 		dates: "May 2026 to present",
+		id: "role-climatalk",
 		area: "civic",
 		points: [
 			"Designing and developing ClimaTalk’s website, including an interactive explorer of United Nations climate change conferences (COPs).",
@@ -135,6 +156,8 @@ export const leadership: (Role & { area: Area })[] = [
 		title: "Board Director",
 		org: "OpenMedia",
 		dates: "Sep 2025 to present",
+		highlight: "Chair of the Finance Committee",
+		id: "role-openmedia",
 		area: "civic",
 		points: [
 			"OpenMedia is a nonprofit that defends digital rights by promoting privacy, access, and free expression online.",
@@ -146,6 +169,7 @@ export const leadership: (Role & { area: Area })[] = [
 		title: "President and Co-Founder",
 		org: "uOttawa Digital Policy Association",
 		dates: "Oct 2024 to present",
+		id: "role-uodpa",
 		area: "civic",
 		points: [
 			"Co-founded and lead a student organisation focused on technology law, digital governance, and public policy.",
@@ -201,6 +225,7 @@ export const leadership: (Role & { area: Area })[] = [
 		title: "Executive (Communications Commissioner)",
 		org: "University of Ottawa Students’ Union",
 		dates: "Nov 2023 to Apr 2024",
+		highlight: "Executive of a $17.4M+ union with 40,000+ members",
 		area: "student",
 		points: [
 			"Member of the executive committee of a $17.4M+ not-for-profit serving more than 40,000 members, overseeing communications, marketing, sponsorship, and outreach.",
@@ -226,6 +251,7 @@ export const leadership: (Role & { area: Area })[] = [
 		title: "Advisory Committee Member",
 		org: "University of Ottawa Engineering Endowment Fund",
 		dates: "May 2023 to Jan 2025",
+		highlight: "Helped allocate $400,000+ to student initiatives",
 		area: "student",
 		points: [
 			"Reviewed funding proposals and budgets, and helped allocate more than $400,000 to student engineering initiatives.",
@@ -235,6 +261,7 @@ export const leadership: (Role & { area: Area })[] = [
 		title: "Co-Founder and Chair",
 		org: "uOttawa Cybersecurity Club",
 		dates: "Mar 2023 to May 2024",
+		highlight: "Capture-the-flag event for 60+ participants",
 		area: "community",
 		points: [
 			"Founded the club and drafted its constitution.",

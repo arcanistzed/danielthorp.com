@@ -10,15 +10,21 @@ function started(dates: string): number {
 }
 
 // Each role's filter group: employment, or what the volunteering was about.
-type Entry = Role & { group: string; start: number };
+// Current roles go under "Now" at the top, so a long-running one isn't
+// buried under the year it started; the rest go under their start year.
+type Entry = Role & { group: string; start: number; bucket: string };
 const entries: Entry[] = [
 	...work.map(role => ({ ...role, group: "employment" })),
 	...leadership.map(role => ({ ...role, group: role.area as string })),
 ]
-	.map(role => ({ ...role, start: started(role.dates) }))
-	.sort((a, b) => b.start - a.start);
+	.map(role => ({
+		...role,
+		start: started(role.dates),
+		bucket: /\bto present$/.test(role.dates) ? "Now" : String(Math.floor(started(role.dates))),
+	}))
+	.sort((a, b) => Number(b.bucket === "Now") - Number(a.bucket === "Now") || b.start - a.start);
 
-const years = [...new Set(entries.map(entry => Math.floor(entry.start)))];
+const years = [...new Set(entries.map(entry => entry.bucket))];
 ---
 
 <section class="flat experience" id="experience" aria-labelledby="experience-title" data-bed="tree" data-sfx="wood">
@@ -43,14 +49,15 @@ const years = [...new Set(entries.map(entry => Math.floor(entry.start)))];
 						<h3 class="year-label">{year}</h3>
 						<ul class="roles" role="list">
 							{entries
-								.filter(entry => Math.floor(entry.start) === year)
+								.filter(entry => entry.bucket === year)
 								.map(role => (
-									<li data-group={role.group}>
+									<li id={role.id} data-group={role.group}>
 										<details class="role">
 											<summary>
 												<span class="role-head">
 													<span class="role-title">{role.title}</span>
 													<span class="role-org">{role.org}</span>
+													{role.highlight && <span class="role-highlight">{role.highlight}</span>}
 												</span>
 												<span class="role-dates">{role.dates}</span>
 												<svg class="role-caret" viewBox="0 0 24 24" aria-hidden="true">
@@ -79,19 +86,27 @@ const years = [...new Set(entries.map(entry => Math.floor(entry.start)))];
 
 	const section = document.getElementById("experience")!;
 	const filters = [...section.querySelectorAll<HTMLButtonElement>(".filters button")];
+	function applyFilter(button: HTMLButtonElement) {
+		const group = button.dataset.filter;
+		for (const other of filters) other.setAttribute("aria-pressed", String(other === button));
+		for (const item of section.querySelectorAll<HTMLElement>(".timeline li[data-group]")) {
+			item.hidden = group !== "all" && item.dataset.group !== group;
+		}
+		for (const year of section.querySelectorAll<HTMLElement>(".timeline .year")) {
+			year.hidden = !year.querySelector("li[data-group]:not([hidden])");
+		}
+	}
 	for (const button of filters) {
 		button.addEventListener("click", () => {
-			const group = button.dataset.filter;
-			for (const other of filters) other.setAttribute("aria-pressed", String(other === button));
-			for (const item of section.querySelectorAll<HTMLElement>(".timeline li[data-group]")) {
-				item.hidden = group !== "all" && item.dataset.group !== group;
-			}
-			for (const year of section.querySelectorAll<HTMLElement>(".timeline .year")) {
-				year.hidden = !year.querySelector("li[data-group]:not([hidden])");
-			}
+			applyFilter(button);
 			knock();
 		});
 	}
+	// A link to a role the filter hides shows everything again, without the knock.
+	section.addEventListener("show-all", () => {
+		applyFilter(filters[0]);
+		queueFill();
+	});
 
 	// The rail fills to a line 60% of the way down the screen. Each year's bulb
 	// fills from the top as the liquid passes through it (--level), and the
@@ -409,6 +424,17 @@ const years = [...new Set(entries.map(entry => Math.floor(entry.start)))];
 
 	.role-org {
 		color: var(--color-muted);
+	}
+
+	/* The one result worth catching on a skim, engraved in the brass. */
+	.role-highlight {
+		margin-top: 0.15em;
+		font-size: 0.9rem;
+		color: var(--year);
+	}
+
+	.roles > li {
+		scroll-margin-top: var(--space-8);
 	}
 
 	.role-dates {

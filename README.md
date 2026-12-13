@@ -29,6 +29,8 @@ run `npm run images` and commit the results.
 - Writing (the "Opinion" section) is fetched from the Substack feed at build
   time, with a fallback list of the newest posts in
   `src/components/home/Writing.astro`. Update that list when you publish.
+- Experience and projects take an optional `highlight`: one short result shown
+  on the closed entry. Current ("to present") roles are listed first, under Now.
 - `/llms.txt` is a plain-text summary built from the same data files.
 
 ## Rebuilds

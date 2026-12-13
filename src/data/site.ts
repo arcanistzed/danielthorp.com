@@ -2,4 +2,4 @@
 // structured data, and llms.txt. Bing flags meta descriptions over 160
 // characters, so keep it under that.
 export const description =
-	"Daniel Thorp is a Software Engineering student at the University of Ottawa interested in technology, public policy, digital rights, and better systems.";
+	"Daniel Thorp is the founder and CEO of Incanta and a Software Engineering student at the University of Ottawa interested in technology and public policy.";
