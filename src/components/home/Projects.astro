@@ -1,5 +1,5 @@
 ---
-import { categories, projects } from "../../data/projects";
+import { categories, projectId, projects } from "../../data/projects";
 ---
 
 <section class="flat projects" id="projects" aria-labelledby="projects-title" data-bed="matrix" data-sfx="terminal">
@@ -8,7 +8,7 @@ import { categories, projects } from "../../data/projects";
 			<span class="prompt" aria-hidden="true">~/</span>projects<span class="prompt" aria-hidden="true"> $</span><span class="cursor" aria-hidden="true"></span>
 		</h2>
 		<p class="lede">
-			Personal and volunteer projects. Professional work is under Experience.
+			My company, my capstone, apps I’ve released, and personal and volunteer projects. Employment is under Experience.
 		</p>
 
 		<div class="filters" role="group" aria-label="Show">
@@ -25,11 +25,12 @@ import { categories, projects } from "../../data/projects";
 		<ul class="cards" role="list">
 			{
 				projects.map(project => (
-					<li class="card" data-category={project.category}>
+					<li class="card" id={projectId(project)} data-category={project.category}>
 						<details>
 							<summary>
 								<span class="card-head">
 									<span class="card-title">{project.name}</span>
+									{project.highlight && <span class="card-highlight">{project.highlight}</span>}
 									<span class="card-meta">
 										{project.tags.join(" · ")}
 									</span>
@@ -40,13 +41,15 @@ import { categories, projects } from "../../data/projects";
 							</summary>
 							<p class="card-summary">{project.summary}</p>
 							<p class="card-links">
-								<a href={`https://github.com/${project.repo}`} target="_blank" rel="noopener noreferrer">
-									<span class="prompt" aria-hidden="true">$ </span>source
-									<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
-										<path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-									</svg>
-									<span class="sr-only">{project.name} on GitHub (opens in new tab)</span>
-								</a>
+								{project.repo && (
+									<a href={`https://github.com/${project.repo}`} target="_blank" rel="noopener noreferrer">
+										<span class="prompt" aria-hidden="true">$ </span>source
+										<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+											<path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+										<span class="sr-only">{project.name} on GitHub (opens in new tab)</span>
+									</a>
+								)}
 								{project.url && (
 									<a href={project.url} target="_blank" rel="noopener noreferrer">
 										<span class="prompt" aria-hidden="true">$ </span>live site
@@ -70,16 +73,22 @@ import { categories, projects } from "../../data/projects";
 
 	const section = document.getElementById("projects")!;
 	const filters = [...section.querySelectorAll<HTMLButtonElement>(".filters button")];
-	for (const button of filters) {
-		button.addEventListener("click", () => {
-			const kind = button.dataset.filter;
-			for (const other of filters) other.setAttribute("aria-pressed", String(other === button));
-			for (const card of section.querySelectorAll<HTMLElement>(".card")) {
-				card.hidden = kind !== "all" && card.dataset.category !== kind;
-			}
-			beep(true);
-		});
+
+	function applyFilter(kind: string, silent = false) {
+		const target = filters.find(button => button.dataset.filter === kind);
+		if (!target) return;
+		for (const other of filters) other.setAttribute("aria-pressed", String(other === target));
+		for (const card of section.querySelectorAll<HTMLElement>(".card")) {
+			card.hidden = kind !== "all" && card.dataset.category !== kind;
+		}
+		if (!silent) beep(true);
 	}
+
+	for (const button of filters) {
+		button.addEventListener("click", () => applyFilter(button.dataset.filter ?? "all"));
+	}
+	// A link to a card the filter hides shows everything again, without the filter's beep.
+	section.addEventListener("show-all", () => applyFilter("all", true));
 
 	// Hovering a summary is covered by the shared interaction sounds.
 	for (const details of section.querySelectorAll<HTMLDetailsElement>(".card details")) {
@@ -272,6 +281,21 @@ import { categories, projects } from "../../data/projects";
 	.card-meta {
 		font-size: 0.85rem;
 		color: var(--color-muted);
+	}
+
+	/* The one result worth catching on a skim, in the prompt's green. */
+	.card-highlight {
+		font-size: 0.85rem;
+		color: var(--term);
+	}
+
+	.card-highlight::before {
+		content: "> " / "";
+		opacity: 0.6;
+	}
+
+	.card {
+		scroll-margin-top: var(--space-8);
 	}
 
 	.caret {

@@ -19,7 +19,11 @@ const projectList = categories
 	.map(([key, label]) => {
 		const items = projects
 			.filter(project => project.category === key)
-			.map(project => `- [${project.name}](https://github.com/${project.repo}): ${project.summary}`)
+			.map(project => {
+				const link = project.url ?? `https://github.com/${project.repo}`;
+				const source = project.url && project.repo ? ` Source: https://github.com/${project.repo}` : "";
+				return `- [${project.name}](${link}): ${project.summary}${source}`;
+			})
 			.join("\n");
 		return `### ${label}\n\n${items}`;
 	})

@@ -1,28 +1,88 @@
 // Projects shown in the "Projects" section, ordered by significance and
 // recency. Not exhaustive, and it leaves out work built during internships.
-// Only public repositories are listed.
+// A project links its source only when the repository is public; give it a
+// `url` instead (or as well) when it has a live site.
 
-export type Category = "hackthehill" | "civic" | "tabletop";
+export type Category = "products" | "hackthehill" | "civic" | "tabletop";
 
 export const categories: [Category, string][] = [
+	["products", "Products"],
 	["hackthehill", "Hack the Hill"],
 	["civic", "Civic"],
 	["tabletop", "Tabletop"],
 ];
 
-export interface Project {
+interface ProjectBase {
 	name: string;
-	repo: string;
-	/** Where the project is live, if it is public and running. */
-	url?: string;
 	category: Category;
+	/** One short result shown on the closed card, so a skim picks it up. */
+	highlight?: string;
 	summary: string;
 	tags: string[];
 }
 
+/** The card's anchor, such as "project-track-the-hack", for links to one project. */
+export const projectId = (project: { name: string }) =>
+	`project-${project.name
+		.toLowerCase()
+		.normalize("NFD")
+		.replace(/\p{M}/gu, "")
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-|-$/g, "")}`;
+
+/** Every project links somewhere: its public repository, its live site, or both. */
+export type Project = ProjectBase &
+	(
+		| {
+				/** The GitHub repository, as owner/name. Leave it out for a private one. */
+				repo: string;
+				/** Where the project is live, if it is public and running. */
+				url?: string;
+		  }
+		| { repo?: undefined; url: string }
+	);
+
 export const projects: Project[] = [
 	{
+		name: "Incanta",
+		highlight: "Founded October 2026 · first demonstrator, Aerlattice",
+		url: "https://incanta.ca/",
+		category: "products",
+		summary:
+			"The Canadian defence technology company I founded in Ottawa in 2026 and lead as CEO. Incanta builds software that makes sense of complexity and supports informed decisions. Its first project, Aerlattice, is a demonstrator for planning, deconflicting, and monitoring uncrewed aircraft in shared airspace.",
+		tags: ["Founder and CEO", "Defence technology"],
+	},
+	{
+		name: "ScreenCaddie",
+		highlight: "Capstone project · I’m the project manager",
+		url: "https://screencaddie.pages.dev/",
+		category: "products",
+		summary:
+			"My Software Engineering capstone, built with three classmates, where I’m the project manager. You say what you want to learn, such as drawing a flowchart, and ScreenCaddie writes the steps from web pages and files you add. A floating panel points at the next control and checks your work on screen, but you do every click yourself. A free early build runs on Windows 11, with lessons in English or French.",
+		tags: ["TypeScript", "AI", "Browser extension", "Windows"],
+	},
+	{
+		name: "Babillard",
+		highlight: "Three people pick a topic, a group chat opens",
+		repo: "arcanistzed/babillard",
+		url: "https://babillard.app/",
+		category: "products",
+		summary:
+			"Pick a topic you want to talk about. When three people in your city pick the same one, a group chat opens so you can plan a time to meet, and you can also match one-on-one with someone who chose it. There’s no feed and no followers, and chats are end-to-end encrypted. It’s starting in Ottawa and Gatineau, on Android.",
+		tags: ["TypeScript", "Expo", "React Native", "Cloudflare Workers", "Durable Objects"],
+	},
+	{
+		name: "AudioReading",
+		highlight: "Reads papers aloud at up to 5× speed, offline",
+		url: "https://audioreading.ca/",
+		category: "products",
+		summary:
+			"A free Android app that reads PDFs and web pages aloud and skips the clutter: citations, footnotes, headers, page numbers, and reference lists. It reads two-column papers one column at a time, at up to five times normal speed, and works offline once the voices are downloaded. I built it because I take in text best by listening to it fast. A Chrome extension sends pages to the phone.",
+		tags: ["TypeScript", "Kotlin", "Expo", "Chrome extension"],
+	},
+	{
 		name: "Track the Hack",
+		highlight: "Principal developer across several editions",
 		repo: "HacktheHill/track-the-hack",
 		category: "hackthehill",
 		summary:
@@ -31,6 +91,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: "UOSU elections portal",
+		highlight: "One voting link, used in record-turnout elections",
 		repo: "arcanistzed/uosu-elections-portal",
 		category: "civic",
 		summary:
@@ -39,6 +100,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: "Bulk email",
+		highlight: "About 50,000 emails in one campaign",
 		repo: "HacktheHill/bulk-email",
 		category: "hackthehill",
 		summary:
@@ -111,6 +173,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: "PDF Sheet",
+		highlight: "59 forks from the community",
 		repo: "arcanistzed/pdf-sheet",
 		category: "tabletop",
 		summary:
