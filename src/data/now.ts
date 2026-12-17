@@ -47,13 +47,13 @@ export const statuses: Status[] = [
 			"As a member of the Canadian Robotics and Artificial Intelligence Ethical Design Lab, investigating how ethical considerations can be incorporated into requirements engineering, particularly for AI-based systems, under the supervision of Professor Jason Millar.",
 	},
 	{
-		role: "Interim treasurer",
+		role: "Board director",
 		where: "OpenMedia",
 		work: { id: "role-openmedia", label: "See the role" },
 		href: "https://openmedia.org/",
 		status: "Serving",
 		detail:
-			"Serving on the board of a Canadian digital rights organisation, with responsibilities spanning governance, finance, human resources, and strategic planning.",
+			"Serving as Interim Treasurer on the board of a Canadian digital rights organisation, with responsibilities spanning governance, finance, human resources, and strategic planning.",
 	},
 	{
 		role: "COP explorer",
