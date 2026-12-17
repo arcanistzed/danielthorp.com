@@ -156,7 +156,6 @@ export const leadership: (Role & { area: Area })[] = [
 		title: "Board Director and Interim Treasurer",
 		org: "OpenMedia",
 		dates: "Sep 2025 to present",
-		highlight: "Chair of the Finance Committee, leading strategic planning",
 		id: "role-openmedia",
 		area: "civic",
 		points: [
