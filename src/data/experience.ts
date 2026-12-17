@@ -128,7 +128,7 @@ export const leadership: (Role & { area: Area })[] = [
 	{
 		title: "Co-President (previously Board Chair, President, VP, and Director)",
 		org: "Capital Technology Network (Hack the Hill)",
-		dates: "Nov 2022 to present",
+		dates: "Nov 2022 to Oct 2026",
 		highlight: "Hack the Hill II: 826 participants, $95,000+ raised",
 		id: "role-capital-technology-network",
 		area: "community",

@@ -65,14 +65,6 @@ export const statuses: Status[] = [
 			"Developing an interactive explorer of United Nations climate change conferences (COPs), making information about international climate negotiations easier to navigate and understand.",
 	},
 	{
-		role: "Co-president",
-		where: "Capital Technology Network",
-		work: { id: "role-capital-technology-network", label: "See the role" },
-		href: "https://hackthehill.com/",
-		status: "Running",
-		detail: "The nonprofit behind Hack the Hill.",
-	},
-	{
 		role: "President",
 		where: "uOttawa Digital Policy Association",
 		work: { id: "role-uodpa", label: "See the role" },
