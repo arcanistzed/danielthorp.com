@@ -28,7 +28,7 @@ export const statuses: Status[] = [
 		href: "https://incanta.ca/",
 		status: "Founding",
 		detail:
-			"Leading Incanta, the Canadian defence technology company I founded in Ottawa, through its first demonstrator: Aerlattice, for planning, deconflicting, and monitoring uncrewed aircraft in shared airspace.",
+			"Leading Incanta, the startup I founded to build defence technology that protects Canada and its allies.",
 	},
 	{
 		role: "Final-year student",
@@ -44,16 +44,16 @@ export const statuses: Status[] = [
 		href: "https://www.craiedl.ca/",
 		status: "Researching",
 		detail:
-			"As a member of the Canadian Robotics and Artificial Intelligence Ethical Design Lab, investigating how ethical considerations can be incorporated into software requirements engineering, particularly for AI-based systems, under the supervision of Professor Jason Millar.",
+			"As a member of the Canadian Robotics and Artificial Intelligence Ethical Design Lab, investigating how ethical considerations can be incorporated into requirements engineering, particularly for AI-based systems, under the supervision of Professor Jason Millar.",
 	},
 	{
-		role: "Board director",
+		role: "Interim treasurer",
 		where: "OpenMedia",
 		work: { id: "role-openmedia", label: "See the role" },
 		href: "https://openmedia.org/",
 		status: "Serving",
 		detail:
-			"Serving on the Board of Directors of a Canadian digital rights organisation, with responsibilities spanning governance, finance, human resources, and strategic planning.",
+			"Serving as Interim Treasurer and a director on the board of a Canadian digital rights organisation, with responsibilities spanning governance, finance, human resources, and strategic planning.",
 	},
 	{
 		role: "COP explorer",

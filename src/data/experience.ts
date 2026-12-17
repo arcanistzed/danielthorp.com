@@ -153,16 +153,16 @@ export const leadership: (Role & { area: Area })[] = [
 		],
 	},
 	{
-		title: "Board Director",
+		title: "Board Director and Interim Treasurer",
 		org: "OpenMedia",
 		dates: "Sep 2025 to present",
-		highlight: "Chair of the Finance Committee",
+		highlight: "Interim Treasurer and Chair of the Finance Committee",
 		id: "role-openmedia",
 		area: "civic",
 		points: [
 			"OpenMedia is a nonprofit that defends digital rights by promoting privacy, access, and free expression online.",
 			"As a director, I support its mission through governance and oversight.",
-			"I’m the Chair of the Finance Committee, a member of the HR Committee, and have begun leading the strategic planning process.",
+			"I’m the Interim Treasurer, the Chair of the Finance Committee, a member of the HR Committee, and have begun leading the strategic planning process.",
 		],
 	},
 	{
