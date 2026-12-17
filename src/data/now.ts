@@ -53,7 +53,7 @@ export const statuses: Status[] = [
 		href: "https://openmedia.org/",
 		status: "Serving",
 		detail:
-			"Serving as Interim Treasurer and a director on the board of a Canadian digital rights organisation, with responsibilities spanning governance, finance, human resources, and strategic planning.",
+			"Serving on the board of a Canadian digital rights organisation, with responsibilities spanning governance, finance, human resources, and strategic planning.",
 	},
 	{
 		role: "COP explorer",
